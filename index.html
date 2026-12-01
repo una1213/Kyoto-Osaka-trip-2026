@@ -298,10 +298,10 @@
 
       <div class="info-card">
         <div class="row"><span class="k">Day1　機場→京都、清水寺計程車</span><span class="v">¥3,640 +計程車約¥4,400</span></div>
-        <div class="row"><span class="k">Day2　鞍馬・貴船(含轉乘)</span><span class="v">¥1,760 +纜車¥700</span></div>
-        <div class="row"><span class="k">Day3　馬堀・小火車→梅田</span><span class="v">¥320 +小火車¥880 +¥240 +¥580</span></div>
-        <div class="row"><span class="k">Day4　梅田↔勝尾寺・箕面</span><span class="v">¥560 +巴士¥1,600</span></div>
-        <div class="row"><span class="k">Day5　梅田市區移動</span><span class="v">步行為主</span></div>
+        <div class="row"><span class="k">Day2　鞍馬・貴船・夜間電車(含轉乘)</span><span class="v">¥2,440 +鞍馬¥700</span></div>
+        <div class="row"><span class="k">Day3　京都→梅田</span><span class="v">¥580</span></div>
+        <div class="row"><span class="k">Day4　梅田↔萱野(地鐵)・勝尾寺(巴士)</span><span class="v">地鐵約¥800–1,000 +巴士¥1,600</span></div>
+        <div class="row"><span class="k">Day5　神戶往返(JR・Port Liner)</span><span class="v">約¥1,800–2,000</span></div>
         <div class="row"><span class="k">Day6　梅田→機場</span><span class="v">¥1,210</span></div>
       </div>
     </section>
@@ -390,7 +390,7 @@ function mapSearchUrl(q){ return 'https://www.google.com/maps/search/?api=1&quer
 const tripData = [
 {
   id:1, tag:"12/4（五）", title:"抵達日 → 直達京都",
-  summary:"關西機場會合後直達京都,傍晚清水寺避開人潮,夜訪祇園。",
+  summary:"關西機場會合後直達京都，放完行李休息半小時就出門，下午到傍晚逛清水寺、三年坂二年坂和祇園。",
   items:[
     {type:"flight", time:"07:00–10:45", title:"高雄→關西機場", desc:"中華航空 CI166・已訂票"},
     {type:"flight", time:"07:40–11:10", title:"桃園→關西機場", desc:"星宇航空 JX820・已訂票"},
@@ -398,109 +398,127 @@ const tripData = [
     {type:"transit", time:"12:15–13:35", title:"機場→京都站", desc:"JR Haruka 特急,直達不用轉車", duration:"約80分", cost:"¥3,640", mapQuery:"京都駅"},
     {type:"meal", time:"13:40–14:30", title:"京都拉麵小路", badge:"午餐", desc:"京都站大樓10樓,集結全日本知名拉麵店,抵達後直接用餐很方便", cost:"¥1,200–1,500/人", hours:"11:00–22:00", mapQuery:"京都拉麺小路"},
     {type:"transit", time:"14:40–14:50", title:"京都站→飯店", desc:"Via Inn Prime Kyotoeki Hachijoguchi,近八条口,步行可達", duration:"步行約5–8分", cost:"免費"},
-    {type:"sight", time:"15:00", title:"飯店 Check-in,放行李、稍作休息"},
-    {type:"transit", time:"16:00–16:20", title:"飯店→清水寺", desc:"距離較遠,固定搭計程車(去程)", duration:"計程車約15–20分", cost:"¥2,000–2,400(4人分攤)"},
-    {type:"sight", time:"16:25–17:45", title:"清水寺", desc:"清水舞台、地主神社。接近閉園17:45較少人,黃昏景色佳", cost:"門票 ¥400/人", mapQuery:"清水寺 京都"},
-    {type:"sight", time:"17:45–18:30", title:"三年坂・二年坂", desc:"沿下坡散步(較省力),沿途小吃、華燈初上", mapQuery:"二年坂 京都"},
-    {type:"sight", time:"18:30–19:00", title:"祇園散步", desc:"花見小路", mapQuery:"花見小路通 京都"},
+    {type:"rest", time:"14:50–15:20", title:"放行李、休息 30 分鐘", desc:"Check-in 15:00 起;放完行李休息半小時就出門"},
+    {type:"transit", time:"15:20–15:40", title:"飯店→清水寺", desc:"距離較遠,固定搭計程車(去程)", duration:"計程車約15–20分", cost:"¥2,000–2,400(4人分攤)"},
+    {type:"sight", time:"15:45–17:30", title:"清水寺", desc:"清水舞台、地主神社。傍晚光線柔和,18:00 關門前離開", cost:"門票 ¥400/人", hours:"6:00–18:00", mapQuery:"清水寺 京都"},
+    {type:"sight", time:"17:30–18:30", title:"三年坂・二年坂", desc:"沿下坡散步(較省力),沿途小吃、華燈初上", hours:"街道全天可走(沿路商店傍晚多半打烊)", mapQuery:"二年坂 京都"},
+    {type:"sight", time:"18:30–19:00", title:"祇園散步", desc:"花見小路", hours:"街道全天可走(餐廳多在晚上營業)", mapQuery:"花見小路通 京都"},
     {type:"meal", time:"19:00", title:"牛たんの檸檬 京都店", badge:"晚餐", desc:"招牌牛舌料理", cost:"¥3,000–4,000/人", hours:"11:00–15:00, 17:00–21:30", mapQuery:"牛たんの檸檬 京都店"},
     {type:"meal", time:"20:30", title:"待安排", badge:"續攤・待安排", desc:"壽司", cost:"", pending:true},
     {type:"transit", time:"22:00", title:"續攤後搭計程車返回飯店", desc:"固定搭計程車(回程)", duration:"計程車約15–20分", cost:"¥2,000–2,400(4人分攤)"}
   ],
-  warnings:["清水寺 18:00 關門,若飛機或交通有延誤,16:15入場、17:45前離開較保險,建議16:00前抵達較安心。"]
+  warnings:["清水寺 18:00 關門,15:45 入場時間充裕。若飛機或交通有延誤,最晚請在 17:00 前入場。"]
 },
 {
-  id:2, tag:"12/5（六）", title:"鞍馬寺(纜車上本殿)+貴船神社",
-  summary:"搭纜車減少爬坡上鞍馬寺本殿,轉一站電車到貴船神社,晚上帝王蟹吃到飽。",
+  id:2, tag:"12/5（六）", title:"鞍馬寺(纜車上本殿)+貴船神社＋夜間點燈電車",
+  summary:"白天上鞍馬寺和貴船神社,天黑後搭叡山電車看「紅葉隧道」夜間點燈回京都,晚餐吃蟹料理。",
   items:[
-    {type:"rest", time:"08:30–09:15", title:"飯店早餐", desc:"這天景點較多,建議提早出發"},
-    {type:"transit", time:"09:15–09:25", title:"飯店→京都站", duration:"步行約5–8分"},
-    {type:"transit", time:"09:30–09:35", title:"京都站→東福寺", desc:"JR奈良線", duration:"約2分", cost:"¥150", mapQuery:"東福寺駅"},
-    {type:"transit", time:"09:40–10:00", title:"東福寺→出町柳", desc:"轉乘京阪本線", duration:"約17–20分", cost:"¥310", mapQuery:"出町柳駅"},
-    {type:"transit", time:"10:05–10:35", title:"出町柳→鞍馬", desc:"叡山電鐵,終點站", duration:"約30分", cost:"¥520", mapQuery:"鞍馬駅"},
-    {type:"transit", time:"10:35–10:40", title:"鞍馬站→山門（仁王門）", duration:"步行約5分", cost:"愛山費 ¥300/人", mapQuery:"鞍馬寺 仁王門"},
-    {type:"transit", time:"10:40–10:42", title:"山門→多寶塔", desc:"鞍馬山鋼索鐵道纜車,日本最短纜車", duration:"約2分", cost:"¥200/人(單程)"},
-    {type:"transit", time:"10:45–11:05", title:"多寶塔→本殿金堂", desc:"平緩參道+約155階石段", duration:"步行約15–20分"},
-    {type:"sight", time:"11:05–11:40", title:"鞍馬寺本殿", desc:"參拜、眺望山景、休息", mapQuery:"鞍馬寺本殿金堂"},
-    {type:"transit", time:"11:40–12:00", title:"本殿→多寶塔", desc:"下坡", duration:"步行約15–20分"},
-    {type:"transit", time:"12:00–12:02", title:"多寶塔→山門", desc:"纜車", duration:"約2分", cost:"¥200/人"},
-    {type:"transit", time:"12:05–12:15", title:"山門→鞍馬站", duration:"步行約5分"},
-    {type:"transit", time:"12:15–12:18", title:"鞍馬→貴船口", desc:"叡山電鐵,只需一站", duration:"約2分", cost:"¥170", mapQuery:"貴船口駅"},
-    {type:"transit", time:"12:20–12:30", title:"貴船口→貴船神社前", desc:"接駁巴士", duration:"約5分", cost:"¥180"},
-    {type:"meal", time:"12:35–14:05", title:"鳥居茶屋", badge:"午餐", desc:"推薦香魚茶泡飯、鰻魚蛋捲蓋飯・只收現金", cost:"¥2,500–4,000/人", hours:"11:00–16:00（週二公休）", mapQuery:"鳥居茶屋 貴船"},
-    {type:"sight", time:"14:05–15:15", title:"貴船神社", desc:"以本宮周邊為主,水占卜籤詩體驗", mapQuery:"貴船神社"},
-    {type:"transit", time:"15:30–15:35", title:"貴船神社前→貴船口", desc:"巴士", duration:"約5分", cost:"¥180"},
-    {type:"transit", time:"15:35–16:05", title:"貴船口→出町柳", desc:"叡山電鐵,接近日落,沿途可欣賞黃昏山景", duration:"約27分", cost:"¥470"},
-    {type:"transit", time:"16:10–16:30", title:"出町柳→東福寺", desc:"京阪本線", duration:"約17–20分", cost:"¥310"},
-    {type:"transit", time:"16:35–16:40", title:"東福寺→京都站", desc:"JR奈良線", duration:"約2分", cost:"¥150"},
-    {type:"rest", time:"16:50", title:"返回飯店休息、梳洗", desc:"步行約5–8分"},
-    {type:"meal", time:"18:30", title:"和牛とカニ 京都駅前店", badge:"晚餐・確定", desc:"松葉蟹＋King Crab 吃到飽＋和牛壽喜燒,建議先預約。離飯店很近,步行可達", cost:"¥14,000–16,000/人", hours:"11:30–15:00, 17:30–24:00", mapQuery:"和牛とカニ 京都駅前店"},
-    {type:"rest", time:"20:30", title:"返回飯店休息", desc:"步行約5–8分"}
+    {type:"rest", time:"09:30–10:15", title:"飯店早餐", desc:"今天晚上才回來,可以睡晚一點、悠閒出門"},
+    {type:"transit", time:"10:30–10:40", title:"飯店→京都站", duration:"步行約5–8分"},
+    {type:"transit", time:"10:45–10:50", title:"京都站→東福寺", desc:"JR奈良線", duration:"約2分", cost:"¥150", mapQuery:"東福寺駅"},
+    {type:"transit", time:"10:55–11:15", title:"東福寺→出町柳", desc:"轉乘京阪本線", duration:"約17–20分", cost:"¥310", mapQuery:"出町柳駅"},
+    {type:"transit", time:"11:20–11:50", title:"出町柳→鞍馬", desc:"叡山電鐵,終點站", duration:"約30分", cost:"¥520", mapQuery:"鞍馬駅"},
+    {type:"transit", time:"11:50–11:55", title:"鞍馬站→山門（仁王門）", duration:"步行約5分", cost:"愛山費 ¥300/人", mapQuery:"鞍馬寺 仁王門"},
+    {type:"transit", time:"11:55–11:57", title:"山門→多寶塔", desc:"鞍馬山鋼索鐵道纜車,日本最短纜車", duration:"約2分", cost:"¥200/人(單程)", hours:"首班約 8:40、末班約 16:25"},
+    {type:"transit", time:"12:00–12:20", title:"多寶塔→本殿金堂", desc:"平緩參道+約155階石段", duration:"步行約15–20分"},
+    {type:"sight", time:"12:20–13:00", title:"鞍馬寺本殿", desc:"參拜、眺望山景、休息", hours:"9:00–16:15", mapQuery:"鞍馬寺本殿金堂"},
+    {type:"transit", time:"13:00–13:20", title:"本殿→多寶塔", desc:"下坡", duration:"步行約15–20分"},
+    {type:"transit", time:"13:20–13:22", title:"多寶塔→山門", desc:"纜車", duration:"約2分", cost:"¥200/人"},
+    {type:"transit", time:"13:25–13:35", title:"山門→鞍馬站", duration:"步行約5分"},
+    {type:"transit", time:"13:40–13:43", title:"鞍馬→貴船口", desc:"叡山電鐵,只需一站", duration:"約2分", cost:"¥170", mapQuery:"貴船口駅"},
+    {type:"transit", time:"13:45–13:55", title:"貴船口→貴船神社前", desc:"接駁巴士", duration:"約5分", cost:"¥180"},
+    {type:"meal", time:"14:00–15:30", title:"鳥居茶屋", badge:"午餐", desc:"推薦香魚茶泡飯、鰻魚蛋捲蓋飯・只收現金", cost:"¥2,500–4,000/人", hours:"11:00–16:00（週二公休）", mapQuery:"鳥居茶屋 貴船"},
+    {type:"sight", time:"15:30–16:45", title:"貴船神社", desc:"以本宮周邊為主,水占卜籤詩體驗", hours:"6:00–20:00（Google 標示）", mapQuery:"貴船神社"},
+    {type:"sight", time:"16:45–17:15", title:"貴船散步、買伴手禮,等天黑", desc:"日落約 16:45 左右,17:30 前後天色完全暗下來。山裡很冷,記得穿暖"},
+    {type:"transit", time:"17:15–17:25", title:"貴船神社前→貴船口", desc:"巴士。回程巴士末班時間請先在現場確認", duration:"約5分", cost:"¥180"},
+    {type:"transit", time:"17:45–18:15", title:"貴船口→出町柳（夜間點燈）", desc:"經過二之瀨站和市原～二之瀨之間約 250 公尺的「紅葉隧道」,隧道內車廂關燈慢行。可挑展望列車「きらら」,窗大看得更清楚;實際班次以叡山電車官網時刻表為準", duration:"約27分", cost:"¥470", hours:"2026 點燈 11/7–12/6（預定,可能延長）・日落後點燈・鞍馬發末班約 21:03"},
+    {type:"transit", time:"18:20–18:40", title:"出町柳→東福寺", desc:"京阪本線", duration:"約17–20分", cost:"¥310"},
+    {type:"transit", time:"18:45–18:50", title:"東福寺→京都站", desc:"JR奈良線", duration:"約2分", cost:"¥150"},
+    {type:"meal", time:"19:15", title:"和牛とカニ 京都駅前店", badge:"晚餐・確定", desc:"松葉蟹＋King Crab 吃到飽＋和牛壽喜燒。今天回來比較晚,預約請訂 19:15 以後的時段。離飯店很近,步行可達", cost:"¥14,000–16,000/人", hours:"11:30–15:00, 17:30–24:00", mapQuery:"和牛とカニ 京都駅前店"},
+    {type:"rest", time:"21:00", title:"返回飯店休息", desc:"步行約5–8分"}
   ],
   warnings:[
+    "夜間點燈期間是 2026/11/7–12/6（官方預定,視紅葉狀況可能延長）,12/5 已經接近尾聲。紅葉通常在 11 月中下旬最盛,12/5 的葉子可能已經掉了不少,期待先放低一點。",
+    "貴船神社自己的夜間點燈是 11/7–11/24,12/5 沒有,只有電車這一段的點燈。",
+    "晚上山區大約 0–3 度,貴船和等車的時間會很冷,記得帶手套、暖暖包。",
+    "回程貴船的巴士班次少,末班時間請出發前或到現場先確認。萬一錯過,下坡走到貴船口約 30 分鐘,晚上路暗,不建議。",
     "鞍馬寺纜車省去大半爬坡,但多寶塔到本殿之間仍有一段步行(含約155階石段),建議放慢腳步,途中在「洗心亭」茶屋休息。",
-    "鞍馬寺本殿開放 9:00–16:15,纜車首班8:40、末班約16:25,行程已在開放時間內。",
     "貴船神社本宮到奧宮全程約2公里,體力有限建議只走本宮周邊。",
-    "螃蟹吃到飽餐廳強烈建議事前線上預約,是這天最主要的花費。",
-    "這天景點較多、晚餐是大餐,是全程較緊湊的一天,可彈性縮短停留時間。"
+    "螃蟹吃到飽餐廳強烈建議事前線上預約,時段選 19:15 以後。這天回到飯店會比較晚,是全程最長的一天。"
   ]
 },
 {
-  id:3, tag:"12/6（日）", title:"嵐山一日遊 → 移動至大阪住宿",
-  summary:"從馬堀站轉搭嵯峨野觀光小火車、竹林小徑、渡月橋,下午回京都拿行李後前往大阪梅田。",
+  id:3, tag:"12/6（日）", title:"梅田購物日 → 移動至大阪住宿",
+  summary:"早上退房搭 JR 去梅田,行李先寄放大阪飯店,整天逛阪急、阪神、LUCUA、LINKS 和 Alpen。樓層和營業時間看「梅田」分頁。",
   items:[
-    {type:"rest", time:"08:30–09:00", title:"飯店早餐", desc:"尚未退房,行李先留在房內"},
-    {type:"transit", time:"09:00–09:10", title:"飯店→京都站", duration:"步行約5–8分"},
-    {type:"transit", time:"09:15–09:45", title:"京都站→馬堀", desc:"JR嵯峨野線(快速)", duration:"約25–30分", cost:"¥320", mapQuery:"馬堀駅"},
-    {type:"transit", time:"09:45–10:00", title:"馬堀站→トロッコ亀岡站", desc:"步行前往嵯峨野觀光鐵道龜岡站", duration:"步行約10–15分", mapQuery:"トロッコ亀岡駅"},
-    {type:"sight", time:"10:15–10:40", title:"嵯峨野觀光小火車(亀岡→嵯峨)", desc:"逆向搭乘,建議選左側座位,沿保津峽賞景更清楚", cost:"¥880/人(單程)", mapQuery:"トロッコ嵯峨駅"},
-    {type:"sight", time:"10:45–11:15", title:"竹林小徑", desc:"竹林の道,平緩好走", mapQuery:"嵐山竹林の道"},
-    {type:"sight", time:"11:15–12:00", title:"天龍寺", desc:"庭園為主,較平緩,可視體力決定是否入內", cost:"庭園門票 ¥500/人", mapQuery:"天龍寺"},
-    {type:"meal", time:"12:00–13:30", title:"蕎麥麵", badge:"午餐", desc:"嵐山周邊,類型選擇多,不指定特定店家", cost:"¥1,500–2,500/人"},
-    {type:"sight", time:"13:30–14:15", title:"渡月橋", desc:"周邊散步、拍照", mapQuery:"渡月橋"},
-    {type:"meal", time:"14:15–14:45", title:"雲ノ茶（KUMONOCHA）カフェ 嵐山店", badge:"點心", desc:"渡月橋、天龍寺附近,招牌雲之竹慕斯、抹茶/焙茶拿鐵", cost:"¥1,200–1,500/人", hours:"10:00–18:00", mapQuery:"雲ノ茶 KUMONOCHA カフェ 嵐山店"},
-    {type:"transit", time:"15:00–15:25", title:"嵯峨嵐山→京都站", desc:"JR嵯峨野線", duration:"約15–20分", cost:"¥240"},
-    {type:"transit", time:"15:35", title:"走回飯店,退房取行李", duration:"步行約5–8分"},
-    {type:"transit", time:"16:00–16:30", title:"京都站→大阪(梅田)", desc:"JR新快速,直達不用轉車", duration:"約29分", cost:"¥580", mapQuery:"大阪駅"},
-    {type:"sight", time:"16:45", title:"大阪飯店 Check-in", desc:"梅田一帶"},
+    {type:"rest", time:"08:30–09:15", title:"飯店早餐"},
+    {type:"sight", time:"09:15–09:45", title:"京都飯店退房", desc:"Via Inn 的退房時限是 10:00 前,直接拖行李去大阪"},
+    {type:"transit", time:"09:45–09:55", title:"飯店→京都站", duration:"步行約5–8分"},
+    {type:"transit", time:"10:00–10:30", title:"京都站→大阪(梅田)", desc:"JR新快速,直達不用轉車", duration:"約29分", cost:"¥580", mapQuery:"大阪駅"},
+    {type:"sight", time:"10:40–10:55", title:"到大阪飯店寄放行李", desc:"Hotel Vischio Osaka。Check-in 15:00 起,先把行李寄放櫃台(出發前先跟飯店確認可以寄放)", mapQuery:"Hotel Vischio Osaka-JR Hotel Group"},
+    {type:"sight", time:"11:00–12:15", title:"阪急うめだ本店", desc:"LV、Dior（5–6F）、伊東屋（10F）", hours:"10:00–20:00", mapQuery:"阪急うめだ本店"},
+    {type:"sight", time:"12:15–13:00", title:"阪神梅田本店", desc:"華歌爾（4F）、無印良品（7F）、伴手禮（B1・1F）", hours:"10:00–20:00", mapQuery:"阪神梅田本店"},
+    {type:"sight", time:"13:00–14:00", title:"LUCUA・LUCUA 1100", desc:"PEACH JOHN（6F）、3COINS+plus、GU（B1F）", hours:"LUCUA 10:30–20:30・LUCUA 1100 10:30–23:00", mapQuery:"LUCUA osaka"},
+    {type:"meal", time:"14:00–15:00", title:"鰻の中庄 LINKS UMEDA店", badge:"午餐", desc:"鰻魚飯配天婦羅套餐,評價很高,在 LINKS 8 樓", cost:"¥2,500–3,500/人", hours:"11:00–23:00", mapQuery:"鰻の中庄 LINKS UMEDA"},
+    {type:"sight", time:"15:00–16:15", title:"LINKS UMEDA", desc:"UNIQLO（1–2F）、BUNBUN（7F）、3COINS", hours:"10:00–21:00", mapQuery:"LINKS UMEDA"},
+    {type:"sight", time:"16:15–17:30", title:"Alpen OSAKA", desc:"茶屋町,要買 HOKA、ON。館內 B2–4F", hours:"10:00–21:00", mapQuery:"Alpen OSAKA 茶屋町"},
+    {type:"sight", time:"17:30–18:15", title:"回飯店 Check-in、取行李、休息", desc:"Check-in 15:00 起"},
     {type:"meal", time:"18:30", title:"Ginza Kagari（銀座篝）LUCUA大阪店", badge:"晚餐・確定", desc:"米其林必比登推薦雞白湯拉麵,就在LUCUA百貨B2、梅田車站旁", cost:"¥1,500–2,000/人", hours:"11:00–23:00", mapQuery:"銀座篝 LUCUA大阪店"},
     {type:"rest", time:"20:30", title:"返回飯店休息"}
   ],
-  warnings:["嵯峨野觀光小火車旺季/假日建議事先預約(可能無法臨時買到當天票),出發前先確認官網售票狀況。","嵯峨野觀光鐵道官網於乘車日前1個月開放預約(約11月初),記得屆時上官網訂票,避免現場賣完買不到。","逆向搭乘(亀岡→嵯峨)保津峽風景多在列車左側,建議選左側座位。"]
+  warnings:[
+    "京都飯店退房時限是 10:00,請在 10:00 前退房。",
+    "大阪飯店 Check-in 是 15:00 起,上午先寄放行李,記得出發前跟飯店確認可以寄放。",
+    "各館樓層和營業時間在「梅田」分頁,12 月年底可能有調整,出發前再確認。"
+  ]
 },
 {
-  id:4, tag:"12/7（一）", title:"勝尾寺 ＋ 箕面公園",
-  summary:"從梅田直接出發參拜勝尾寺,晚上燒鳥居酒屋晚餐。",
+  id:4, tag:"12/7（一）", title:"勝尾寺（地鐵＋巴士）",
+  summary:"梅田搭地鐵直達箕面萱野站,再搭巴士往返勝尾寺,中午在箕面 Q's Mall 吃飯,下午回梅田休息。",
   items:[
-    {type:"transit", time:"09:00", title:"飯店出發"},
-    {type:"transit", time:"09:10–09:45", title:"梅田→箕面站", desc:"阪急寶塚線轉箕面線", duration:"約35分", cost:"¥280", mapQuery:"箕面駅"},
-    {type:"transit", time:"09:55–10:20", title:"箕面站→勝尾寺", desc:"接駁巴士", duration:"約20–25分", cost:"¥800(來回約¥1,600)"},
-    {type:"sight", time:"10:20–12:20", title:"勝尾寺", desc:"參拜、達摩祈願,境內平緩好走", cost:"門票 ¥500/人", mapQuery:"勝尾寺"},
-    {type:"meal", time:"12:20–13:20", title:"Coffee & Bakes YATT", badge:"午餐", desc:"箕面山景咖啡廳,早午餐/義大利麵/麵包,只收現金與PayPay", cost:"¥1,500–2,500/人", hours:"08:30–20:30", mapQuery:"Coffee & Bakes YATT 箕面"},
-    {type:"sight", time:"13:20–14:50", title:"箕面公園瀑布散步", desc:"視體力決定,較長步行,可彈性跳過", mapQuery:"箕面大滝"},
-    {type:"transit", time:"14:50–15:25", title:"箕面→梅田", desc:"直接返回飯店休息", duration:"約35分", cost:"¥280"},
+    {type:"rest", time:"08:30–09:15", title:"飯店早餐", desc:"巴士班次少,趕 10:25 那班,不用太早出門"},
+    {type:"transit", time:"09:30–09:40", title:"飯店→梅田站（地鐵）", desc:"前往大阪地鐵御堂筋線梅田站", duration:"步行(以 Google 地圖為準)"},
+    {type:"transit", time:"09:45–10:20", title:"梅田→箕面萱野", desc:"地鐵御堂筋線直通北大阪急行,多數班次直達;遇到只到江坂或千里中央的班次,在該站轉乘即可", duration:"約35分", cost:"約 ¥400–500(以售票機為準)", mapQuery:"箕面萱野駅"},
+    {type:"transit", time:"10:20–10:25", title:"站內走到巴士站", desc:"出北改札口,右手邊手扶梯下到 1 樓,搭阪急巴士 30 系統往勝尾寺(乘車處資料寫法不一,8 號或 6-B,以現場標示為準)"},
+    {type:"transit", time:"10:25–10:50", title:"箕面萱野站→勝尾寺", desc:"阪急巴士。平日班次少,我查到的是 2024 年的平日時刻(9:10、9:25、10:25、11:10、11:25、12:25、14:25),現行時刻請看阪急巴士官網", duration:"約22–25分", cost:"¥800（單程）", mapQuery:"勝尾寺"},
+    {type:"sight", time:"10:50–12:30", title:"勝尾寺", desc:"參拜、達摩祈願,境內平緩好走", cost:"門票 ¥500/人", hours:"8:00–17:00", mapQuery:"勝尾寺"},
+    {type:"transit", time:"12:40–13:05", title:"勝尾寺→箕面萱野站", desc:"阪急巴士。回程班次請在寺內現場確認;班次少或錯過時,勝尾寺有計程車乘車處和免費直通電話可以叫車", duration:"約22–25分", cost:"¥800（單程）"},
+    {type:"meal", time:"13:15–14:30", title:"箕面 Q's Mall 午餐", badge:"午餐", desc:"みのおキューズモール,直通箕面萱野站,商場內餐廳多,不指定店家", cost:"¥1,200–2,000/人", hours:"10:00–20:00", mapQuery:"みのおキューズモール"},
+    {type:"transit", time:"14:30–15:10", title:"箕面萱野→梅田", desc:"地鐵御堂筋線", duration:"約35分", cost:"約 ¥400–500"},
     {type:"rest", time:"15:30", title:"返回飯店休息"},
     {type:"meal", time:"18:00", title:"焼鳥居酒屋とり藤 お初天神店", badge:"晚餐", desc:"生雞肉料理、馬鈴薯沙拉、起司蛋黃飯糰,離飯店步行約10–15分", cost:"¥3,500–5,000/人", hours:"18:00–01:00", mapQuery:"焼鳥居酒屋とり藤 お初天神店"},
     {type:"rest", time:"20:30", title:"返回飯店休息"}
   ],
-  warnings:[]
+  warnings:[
+    "勝尾寺的巴士從箕面萱野站出發,地鐵到不了山上。12/7 是週一(平日),班次比週末少很多,請出發前查現行時刻。",
+    "回程巴士如果錯過或沒有合適班次,勝尾寺有計程車乘車處和免費直通電話可以叫車(車資還沒查,山路預期比巴士貴不少)。"
+  ]
 },
 {
-  id:5, tag:"12/8（二）", title:"梅田購物日",
-  summary:"照你的逛街清單：阪急 → 阪神 → LUCUA → LINKS → Alpen OSAKA，飯店就在附近，睡飽一點悠閒開始。樓層和營業時間看「梅田」分頁。",
+  id:5, tag:"12/8（二）", title:"神戶：動物王國＋須磨海洋世界",
+  summary:"早上神戶動物王國,下午須磨海洋世界。海豚表演 15:45、虎鯨表演 17:00,看完表演搭 JR 回大阪。",
   items:[
-    {type:"rest", time:"10:00", title:"飯店出發", desc:"睡飽一點,悠閒開始"},
-    {type:"sight", time:"10:00–11:30", title:"阪急うめだ本店", desc:"LV、Dior（5–6F）、伊東屋（10F）", mapQuery:"阪急うめだ本店"},
-    {type:"sight", time:"11:30–12:15", title:"阪神梅田本店", desc:"華歌爾（4F）、無印良品（7F）、伴手禮（B1・1F）", mapQuery:"阪神梅田本店"},
-    {type:"sight", time:"12:15–13:30", title:"LUCUA・LUCUA 1100", desc:"PEACH JOHN（6F）、3COINS+plus、GU（B1F）", mapQuery:"LUCUA osaka"},
-    {type:"meal", time:"13:30–14:30", title:"鰻の中庄 LINKS UMEDA店", badge:"午餐", desc:"鰻魚飯配天婦羅套餐,評價很高,在 LINKS 8 樓", cost:"¥2,500–3,500/人", hours:"11:00–23:00", mapQuery:"鰻の中庄 LINKS UMEDA"},
-    {type:"sight", time:"14:30–16:00", title:"LINKS UMEDA", desc:"UNIQLO（1–2F）、BUNBUN（7F）、3COINS", mapQuery:"LINKS UMEDA"},
-    {type:"sight", time:"16:00–17:30", title:"Alpen OSAKA", desc:"茶屋町,要買 HOKA、ON。館內 B2–4F,營業到 21:00", mapQuery:"Alpen OSAKA 茶屋町"},
-    {type:"sight", time:"17:30–18:30", title:"自由逛街、休息", desc:"還有體力的話可以選逛:大丸梅田店、Grand Front Osaka、友都八喜"},
-    {type:"meal", time:"18:30", title:"晚餐", badge:"待安排・交給大家決定", desc:"梅田周邊", cost:"", pending:true},
-    {type:"rest", time:"20:30", title:"返回飯店,整理行李"}
+    {type:"rest", time:"08:00–08:40", title:"飯店早餐"},
+    {type:"transit", time:"08:45–09:20", title:"大阪→三宮", desc:"JR新快速", duration:"約20分", cost:"¥420", mapQuery:"三ノ宮駅"},
+    {type:"transit", time:"09:25–09:50", title:"三宮→計算科學中心站（神戶動物王國）", desc:"轉乘 Port Liner(神戶新交通),車站出來走路很近", duration:"約14–15分", cost:"約 ¥300（以售票機為準）", mapQuery:"計算科学センター駅"},
+    {type:"sight", time:"10:00–12:45", title:"神戶動物王國", desc:"大部分是室內,餵食動物、近距離互動。週四休園,12/8 是週二有開", cost:"門票 ¥2,200/人", hours:"10:00–17:00（最後入園 16:30・週四休）", mapQuery:"神戸どうぶつ王国"},
+    {type:"meal", time:"12:45–13:45", title:"午餐", badge:"待安排", desc:"園內餐廳或三宮一帶", cost:"¥1,500–2,500/人", pending:true},
+    {type:"transit", time:"13:45–14:00", title:"計算科學中心→三宮", desc:"Port Liner", duration:"約14分", cost:"約 ¥300"},
+    {type:"transit", time:"14:05–14:35", title:"三宮→須磨海濱公園", desc:"JR神戶線,到站後往南走路約 5 分到海洋世界", duration:"約15–20分", cost:"約 ¥240（以售票機為準）", mapQuery:"須磨海浜公園駅"},
+    {type:"sight", time:"14:45–18:00", title:"神戶須磨海洋世界", desc:"先逛海豚館和水族館,再看表演。海豚表演在 15:45,虎鯨表演在 17:00", cost:"門票約 ¥3,100/人(時期不同會變動,以官網為準)", hours:"10:00–18:00（平日;最後入館為閉館前 1 小時）", mapQuery:"神戸須磨シーワールド"},
+    {type:"sight", time:"15:45", title:"海豚表演", badge:"表演", desc:"海豚館(ドルフィンスタジアム),提早 15–20 分入座", mapQuery:"神戸須磨シーワールド"},
+    {type:"sight", time:"17:00", title:"虎鯨表演", badge:"表演", desc:"虎鯨館(オルカスタジアム),前排座位水花很大,記得提早入座", mapQuery:"神戸須磨シーワールド"},
+    {type:"transit", time:"18:05–18:50", title:"須磨海濱公園→大阪", desc:"JR神戶線,約 35 分,回程時間以實際表演結束為準", duration:"約35–40分", cost:"約 ¥600（以售票機為準）", mapQuery:"大阪駅"},
+    {type:"meal", time:"19:15", title:"晚餐", badge:"待安排・交給大家決定", desc:"梅田周邊", cost:"", pending:true},
+    {type:"rest", time:"21:00", title:"返回飯店,整理行李"}
   ],
-  warnings:[]
+  warnings:[
+    "海豚表演 15:45、虎鯨表演 17:00 是照你給的時間標的,我沒有核對官網。表演場次可能每天不同,出發前請看官網當天的表演時間表。",
+    "神戶動物王國週四休園,12/8 是週二,有開;最後入園 16:30。",
+    "須磨海洋世界我查到的資料寫不用預約,但人多的日子可能有人數限制,出發前請上官網確認。",
+    "虎鯨表演前排座位會被大量水花潑到,可以穿防水外套;12 月傍晚海邊很冷,記得帶暖。",
+    "交通車資是估算,三宮的 Port Liner 和 JR 請以車站售票機為準。這天整天移動,體力要留意。"
+  ]
 },
 {
   id:6, tag:"12/9（三）", title:"賦歸日",
@@ -581,9 +599,9 @@ const FLIGHTS = [
 const WEATHER = [
   {id:'kyoto',   p:'京都',   when:'12/4（五）', iso:'2026-12-04', hi:11.6, lo:3.5, src:'京都觀測站',        q:'京都 天気',   lat:35.0116, lon:135.7681},
   {id:'kifune',  p:'貴船',   when:'12/5（六）', iso:'2026-12-05', hi:10.0, lo:0.0, src:'山區參考（能勢站）', q:'貴船 天気',   lat:35.1234, lon:135.7629},
-  {id:'arashi',  p:'嵐山',   when:'12/6（日）', iso:'2026-12-06', hi:11.6, lo:3.5, src:'京都觀測站參考',    q:'嵐山 天気',   lat:35.0094, lon:135.6776},
+  {id:'umeda',   p:'梅田',   when:'12/6（日）', iso:'2026-12-06', hi:12.3, lo:5.3, src:'大阪觀測站',        q:'梅田 天気',   lat:34.7055, lon:135.4983},
   {id:'katsuo',  p:'勝尾寺', when:'12/7（一）', iso:'2026-12-07', hi:10.0, lo:0.0, src:'山區參考（能勢站）', q:'勝尾寺 天気', lat:34.8658, lon:135.4911},
-  {id:'umeda',   p:'梅田',   when:'12/8（二）', iso:'2026-12-08', hi:12.3, lo:5.3, src:'大阪觀測站',        q:'梅田 天気',   lat:34.7055, lon:135.4983}
+  {id:'kobe',    p:'神戶',   when:'12/8（二）', iso:'2026-12-08', hi:12.3, lo:5.3, src:'大阪觀測站參考',    q:'神戸 天気',   lat:34.6901, lon:135.1955}
 ];
 function wxCards(){
   return WEATHER.map(w => `<a id="wx-${w.id}" href="https://www.google.com/search?q=${encodeURIComponent(w.q)}" target="_blank" rel="noopener">
